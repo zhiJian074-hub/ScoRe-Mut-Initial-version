@@ -1,0 +1,42 @@
+我正在继续 BioD2Deep / D2Deep-PLUS 项目，请读取我附带的 `BioD2Deep_HANDOFF_README.md` 并完全沿用其中冻结的实验约束、命名、数据资产、结果和科研规范。
+
+当前已经完成到：
+- Stage43A Rescue/Harm Analysis
+- Stage43B BCE Conservative SafeGate
+- Stage43C Ranking + Preserve SafeGate（5 seeds 已完成）
+
+当前 Stage43C 关键结果：
+- Internal canonical vs Current BioD2Deep：
+  - ΔBCE -0.000357
+  - ΔAUROC +0.001839
+  - ΔAUPRC +0.001392
+  - ΔF1 +0.000176
+  - ΔMCC +0.003228
+- Five-Gene Mutation-Unseen vs D2Deep：
+  - ΔAUROC +0.001487
+  - ΔAUPRC +0.000154
+  - ΔF1 +0.014726
+  - ΔMCC +0.023565
+  - ΔRecall +0.023341
+- DRGN Mutation-Unseen vs D2Deep：
+  - ΔAUROC -0.001364
+  - ΔAUPRC -0.001004
+  - ΔF1 +0.017141
+  - ΔMCC +0.010001
+  - ΔRecall +0.043307
+
+下一步不要重新训练模型。
+请直接开始：
+
+Stage43D-1 — 5-Seed Ensemble + Gate Stability Audit
+
+目标：
+1. 公平比较 D2Deep ensemble / Current BioD2Deep ensemble / Stage43C ensemble；
+2. 主分析 mean-logit ensemble，同时做 mean-probability sensitivity；
+3. 计算每 mutation 的 gate mean / std / disagreement；
+4. 判断 DRGN ranking gap 主要来自 seed variance 还是 domain shift；
+5. 生成完整 `scripts/43d1_analyze_ensemble_gate_stability.py`；
+6. 代码前给 PowerShell 运行命令；
+7. SVG 保存到 `pythonProject/svg/`；
+8. 不使用 Five-Gene / DRGN label 做训练或调参；
+9. 每次分析真实结果后固定添加 `## 结果摘要`。
